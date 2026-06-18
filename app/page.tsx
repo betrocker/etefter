@@ -1,254 +1,353 @@
 import Image from "next/image";
+import { FadeUp, MotionAnchor, Reveal } from "./motion-primitives";
+import { PricingOffer } from "./pricing-offer";
+import { SiteHeader } from "./site-header";
 
 const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.denis.tefter";
 
-const highlights = [
+const featureCopy = [
   {
-    title: "Pregled poslova",
-    text: "Vidi aktivne poslove, statuse, rokove i sledeće korake bez pretraživanja poruka.",
+    eyebrow: "ORGANIZACIJA",
+    title: "Aktivni poslovi pod kontrolom.",
+    text: "Pratite statuse, rokove i napomene za svaki posao bez prebacivanja kroz poruke i beleške. eTefter pretvara terenski haos u čistu listu prioriteta.",
   },
   {
-    title: "Dugovanja",
-    text: "Klijenti, poslovi i iznosi ostaju povezani, pa nema traženja po porukama i beleškama.",
-  },
-  {
-    title: "Aktivnosti",
-    text: "Svaka uplata, trošak i završetak posla ostavlja trag koji možeš da proveriš kasnije.",
+    eyebrow: "FINANSIJE",
+    title: "Naplatite svaki rad, bez neprijatnosti.",
+    text: "Jasan i miran pregled otvorenih računa. Pošaljite podsetnik klijentu jednim tapom. Vaš posao je pod vašom kontrolom.",
   },
 ];
 
-const workflow = [
-  "Unesi posao čim se dogovoriš sa klijentom.",
-  "Prati status, rok, cenu, trošak i dugovanje kroz ceo tok.",
-  "Dodaj uplatu ili trošak dok se dešava, bez večernjeg sravnjivanja.",
+const testimonials = [
+  {
+    quote:
+      "Pre eTeftera sam dugovanja tražio po porukama. Sada na kraju dana tačno znam ko je platio, šta je ostalo i koji posao je sledeći.",
+    author: "Milan Petrović",
+    role: "Vodoinstalater",
+  },
+  {
+    quote:
+      "Najviše mi znači što mogu da unesem posao odmah na terenu. Nema večernjeg prepisivanja iz beležnice i nema zaboravljenih uplata.",
+    author: "Servis klima uređaja",
+    role: "Samostalni majstor",
+  },
+  {
+    quote:
+      "Jednostavno je dovoljno da ga koristim svaki dan. Klijenti, poslovi i naplata su mi konačno na jednom mestu.",
+    author: "Nikola Jovanović",
+    role: "Elektro radovi",
+  },
 ];
 
-const quotes = [
-  {
-    quote:
-      "Najveća vrednost eTeftera je što ujutru odmah vidim kome šta dugujem i ko meni još duguje.",
-    author: "Servisni tim",
-  },
-  {
-    quote:
-      "Aplikacija je dovoljno jednostavna da je koristim svaki dan, ali dovoljno jasna da mi ne promakne naplata.",
-    author: "Majstor na terenu",
-  },
-];
+const appScreens = {
+  jobs: "/screens/jobs.jpg",
+  clients: "/screens/clients.jpg",
+  debts: "/screens/debts.jpg",
+  jobDetail: "/screens/job-detail.jpg",
+};
+
+function AppIcon({ className = "" }: { className?: string }) {
+  return (
+    <span
+      className={`relative block overflow-hidden rounded-[28px] shadow-[0_22px_70px_rgba(0,0,0,0.32)] ${className}`}
+    >
+      <Image
+        src="/etefter-logo-3d.png"
+        alt=""
+        width={164}
+        height={164}
+        preload
+        sizes="(max-width: 640px) 120px, 148px"
+        className="absolute left-1/2 top-1/2 size-[118%] max-w-none -translate-x-1/2 -translate-y-1/2"
+      />
+    </span>
+  );
+}
+
+function GooglePlayBadge({ className = "" }: { className?: string }) {
+  return (
+    <MotionAnchor
+      href={PLAY_STORE_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Preuzmite eTefter na Google Play prodavnici"
+      className={`shine-button inline-flex min-h-14 items-center gap-3 rounded-[12px] border border-white/18 bg-[#151721] px-5 text-left text-[#F5F5F7] shadow-[0_18px_50px_rgba(0,0,0,0.35)] transition duration-200 hover:border-white/34 hover:bg-[#20232D] ${className}`}
+    >
+      <span
+        aria-hidden="true"
+        className="relative block h-8 w-7 overflow-hidden rounded-[6px]"
+      >
+        <span className="absolute left-0 top-1/2 h-6 w-6 -translate-y-1/2 rotate-45 rounded-[4px] border border-white/55" />
+        <span className="absolute left-[9px] top-1/2 h-3 w-3 -translate-y-1/2 rotate-45 bg-[#F5F5F7]" />
+      </span>
+      <span className="flex flex-col leading-none">
+        <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#A8A8AF]">
+          Get it on
+        </span>
+        <span className="mt-1 text-[20px] font-semibold tracking-tight">
+          Google Play
+        </span>
+      </span>
+    </MotionAnchor>
+  );
+}
+
+function PhoneFrame({
+  src,
+  alt,
+  className = "",
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+}) {
+  return (
+    <div className={`phone-frame ${className}`}>
+      <span className="phone-side phone-side-left" />
+      <span className="phone-side phone-side-right" />
+      <span className="phone-camera" />
+      <div className="phone-screen">
+        <Image
+          src={src}
+          alt={alt}
+          width={945}
+          height={2048}
+          sizes="(max-width: 768px) 68vw, 300px"
+          className="h-auto w-full"
+        />
+        <span className="phone-glass" />
+      </div>
+    </div>
+  );
+}
+
+function WorkPhones() {
+  return (
+    <div className="phone-stage phone-stage-work">
+      <PhoneFrame
+        src={appScreens.jobs}
+        alt="Ekran eTefter aplikacije sa listom aktivnih poslova."
+        className="phone-primary"
+      />
+      <PhoneFrame
+        src={appScreens.clients}
+        alt="Ekran eTefter aplikacije sa listom klijenata."
+        className="phone-secondary"
+      />
+    </div>
+  );
+}
+
+function MoneyPhones() {
+  return (
+    <div className="phone-stage phone-stage-money">
+      <PhoneFrame
+        src={appScreens.debts}
+        alt="Ekran eTefter aplikacije sa pregledom dugovanja."
+        className="phone-primary"
+      />
+      <PhoneFrame
+        src={appScreens.jobDetail}
+        alt="Ekran eTefter aplikacije sa detaljima posla, računom i naplatom."
+        className="phone-secondary"
+      />
+    </div>
+  );
+}
+
+function LinearBridge({ className = "" }: { className?: string }) {
+  return (
+    <div aria-hidden="true" className={`linear-bridge ${className}`}>
+      <span />
+    </div>
+  );
+}
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#fbfaf7] font-sans text-[#16171a]">
-      <header className="bg-[#fbfaf7]/92 px-5 backdrop-blur-xl sm:px-8">
-        <nav className="mx-auto flex h-[74px] w-full max-w-[900px] items-center justify-between border-b border-[#e6e1d8]">
-          <a
-            href="#"
-            className="flex items-center gap-2.5 text-[21px] font-extrabold tracking-tight text-[#202124]"
-          >
-            <Image
-              src="/etefter-logo-3d.png"
-              alt=""
-              width={30}
-              height={30}
-              className="size-[30px] rounded-[8px]"
-            />
-            <span>eTefter</span>
-          </a>
-          <div className="ml-auto hidden items-center gap-8 text-[15px] font-medium text-[#666] md:flex">
-            <a href="#pregled" className="transition hover:text-[#1d69d8]">
-              Funkcije
-            </a>
-            <a href="#tok" className="transition hover:text-[#1d69d8]">
+    <main className="min-h-screen bg-[#1B1D26] font-sans text-[#F5F5F7]">
+      <SiteHeader />
+
+      <section className="relative overflow-hidden px-5 pb-20 pt-32 text-center sm:px-8 sm:pt-40">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-52 bg-[linear-gradient(180deg,rgba(27,29,38,0)_0%,rgba(13,14,20,0.68)_58%,rgba(11,11,15,1)_100%)]"
+        />
+        <div className="relative z-10 mx-auto max-w-4xl">
+          <FadeUp>
+            <AppIcon className="mx-auto mb-9 size-[120px] sm:size-[148px]" />
+          </FadeUp>
+          <FadeUp delay={0.08}>
+            <h1 className="mx-auto max-w-[900px] bg-gradient-to-r from-[#F5F5F7] to-[#A8A8AF] bg-clip-text text-[44px] font-bold leading-[1.04] text-transparent sm:text-[56px] md:text-[64px]">
+              Savršenstvo u svakom zapisu.
+            </h1>
+          </FadeUp>
+          <FadeUp delay={0.16}>
+            <p className="mx-auto mt-6 max-w-[600px] text-[18px] font-normal leading-8 text-[#7E7E86] sm:text-[20px]">
+              Evidencija klijenata, poslova i dugovanja za moderne majstore.
+              Preuzmite aplikaciju i dovedite svoj posao u red.
+            </p>
+          </FadeUp>
+          <FadeUp className="mt-9 flex justify-center" delay={0.24}>
+            <GooglePlayBadge />
+          </FadeUp>
+        </div>
+      </section>
+
+      <LinearBridge />
+
+      <section
+        id="karakteristike"
+        className="section-glow section-panel bg-[#0B0B0F] px-5 py-28 sm:px-8 lg:py-36"
+      >
+        <div className="mx-auto max-w-6xl">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="font-mono text-[11px] font-bold leading-none tracking-[0.22em] text-[#A7B5FF]">
+              KARAKTERISTIKE
+            </p>
+            <h2 className="mt-5 bg-gradient-to-r from-[#F5F5F7] to-[#A8A8AF] bg-clip-text text-[36px] font-bold leading-tight text-transparent sm:text-[46px]">
+              Sve što treba da posao ne pobegne.
+            </h2>
+          </Reveal>
+
+          <div className="mt-18 space-y-28 lg:mt-20 lg:space-y-32">
+            <Reveal>
+              <section className="feature-showcase grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:items-center lg:gap-16">
+                <div className="max-w-xl">
+                  <p className="font-mono text-[11px] font-bold tracking-[0.2em] text-[#A7B5FF]">
+                    {featureCopy[0].eyebrow}
+                  </p>
+                  <h3 className="mt-4 bg-gradient-to-r from-white to-[#B8BCC8] bg-clip-text text-[32px] font-bold leading-tight text-transparent sm:text-[38px]">
+                    {featureCopy[0].title}
+                  </h3>
+                  <p className="mt-5 text-base leading-7 text-[#8F95A3]">
+                    {featureCopy[0].text}
+                  </p>
+                </div>
+                <WorkPhones />
+              </section>
+            </Reveal>
+
+            <Reveal delay={0.08}>
+              <section className="feature-showcase grid gap-12 lg:grid-cols-[1.18fr_0.82fr] lg:items-center lg:gap-16">
+                <div className="lg:order-2 lg:ml-auto lg:max-w-xl">
+                  <p className="font-mono text-[11px] font-bold tracking-[0.2em] text-[#A7B5FF]">
+                    {featureCopy[1].eyebrow}
+                  </p>
+                  <h3 className="mt-4 bg-gradient-to-r from-white to-[#B8BCC8] bg-clip-text text-[32px] font-bold leading-tight text-transparent sm:text-[38px]">
+                    {featureCopy[1].title}
+                  </h3>
+                  <p className="mt-5 text-base leading-7 text-[#8F95A3]">
+                    {featureCopy[1].text}
+                  </p>
+                </div>
+                <div className="lg:order-1">
+                  <MoneyPhones />
+                </div>
+              </section>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <LinearBridge className="linear-bridge-soft" />
+
+      <section
+        id="o-aplikaciji"
+        className="section-panel px-5 py-28 text-center sm:px-8 lg:py-36"
+      >
+        <Reveal className="mx-auto max-w-[760px]">
+          <h2 className="text-[34px] font-bold leading-tight text-[#F5F5F7] sm:text-[40px]">
+            <span className="bg-gradient-to-r from-[#F5F5F7] to-[#A8A8AF] bg-clip-text text-transparent">
+              Radi svuda. Čak i kad nema mreže.
+            </span>
+          </h2>
+          <p className="mx-auto mt-6 max-w-[680px] text-lg font-normal leading-8 text-[#7E7E86]">
+            Podaci se čuvaju lokalno na vašem telefonu kako biste mogli da
+            radite u podrumu, radionici ili na terenu bez interneta. Čim se
+            povežete, sve se bezbedno sinhronizuje sa cloud-om.
+          </p>
+        </Reveal>
+      </section>
+
+      <LinearBridge className="linear-bridge-blue" />
+
+      <section
+        id="cena"
+        className="section-glow section-panel bg-[#20232D]/45 px-5 py-28 sm:px-8 lg:py-36"
+      >
+        <div className="mx-auto grid max-w-6xl gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-24">
+          <Reveal>
+            <p className="font-mono text-[11px] font-bold leading-none tracking-[0.22em] text-[#A7B5FF]">
+              PROBAJTE BESPLATNO
+            </p>
+            <h2 className="mt-5 max-w-[520px] bg-gradient-to-r from-[#F5F5F7] to-[#A8A8AF] bg-clip-text text-[34px] font-bold leading-tight text-transparent sm:text-[40px]">
+              Prva 3 posla su na naš račun.
+            </h2>
+            <p className="mt-6 max-w-[520px] text-base font-normal leading-7 text-[#7E7E86]">
+              Preuzmite aplikaciju i testirajte eTefter bez ikakvih obaveza.
+              Prva 3 posla i 3 klijenta su potpuno besplatni, kako biste se
+              uverili da je ovo pravi alat za vas. Bez skrivenih troškova i bez
+              unosa kartice.
+            </p>
+          </Reveal>
+
+          <Reveal delay={0.08}>
+            <PricingOffer />
+          </Reveal>
+        </div>
+      </section>
+
+      <LinearBridge />
+
+      <section className="section-panel bg-[#0B0B0F] px-5 py-28 sm:px-8 lg:py-36">
+        <div className="mx-auto max-w-6xl">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="font-mono text-[11px] font-bold leading-none tracking-[0.22em] text-[#A7B5FF]">
+              ISKUSTVA KORISNIKA
+            </p>
+            <h2 className="mt-5 bg-gradient-to-r from-[#F5F5F7] to-[#A8A8AF] bg-clip-text text-[34px] font-bold leading-tight text-transparent sm:text-[40px]">
+              Napravljeno za ljude koji rade na terenu.
+            </h2>
+          </Reveal>
+
+          <div className="mt-14 grid gap-5 md:grid-cols-3">
+            {testimonials.map((item, index) => (
+              <Reveal key={item.author} delay={index * 0.08}>
+                <figure className="h-full border-t border-white/10 pt-6 text-left">
+                  <blockquote className="text-lg font-medium leading-8 text-[#F5F5F7]/92">
+                    “{item.quote}”
+                  </blockquote>
+                  <figcaption className="mt-8">
+                    <p className="text-sm font-bold text-[#F5F5F7]">
+                      {item.author}
+                    </p>
+                    <p className="mt-1 text-sm text-[#7E7E86]">{item.role}</p>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <footer className="px-5 py-8 text-xs text-[#7E7E86] sm:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p>eTefter © 2026.</p>
+          <div className="flex gap-6">
+            <a href="#" className="transition-colors hover:text-[#F5F5F7]">
               Podrška
             </a>
-            <a href="#utisci" className="transition hover:text-[#1d69d8]">
-              Blog
+            <a href="#" className="transition-colors hover:text-[#F5F5F7]">
+              Privatnost
+            </a>
+            <a href="#" className="transition-colors hover:text-[#F5F5F7]">
+              Twitter / X
             </a>
           </div>
-        </nav>
-      </header>
-
-      <section className="relative isolate min-h-[820px] overflow-hidden bg-[#fbfaf7] px-5 pt-16 sm:min-h-[900px] sm:px-8 sm:pt-22 lg:min-h-[760px] lg:pt-24">
-        <div className="relative z-10 mx-auto max-w-[900px]">
-          <div className="max-w-[540px] text-left">
-            <Image
-              src="/etefter-logo-3d.png"
-              alt=""
-              width={116}
-              height={116}
-              priority
-              className="mb-7 size-[92px] rounded-[22px] shadow-[0_18px_40px_rgba(29,105,216,0.22)] sm:size-[116px] sm:rounded-[28px]"
-            />
-            <h1 className="text-[64px] font-extrabold leading-[0.95] tracking-tight text-[#202124] sm:text-[92px] lg:text-[104px]">
-              eTefter
-            </h1>
-            <p className="mt-7 max-w-[520px] text-[20px] leading-8 text-[#666] sm:text-[22px]">
-              Organizuj poslove, klijente, dugovanja, uplate i troškove bez
-              rasutih beleški, poruka i tabela.
-            </p>
-            <div className="mt-9 flex flex-col items-start gap-3 sm:flex-row">
-              <a
-                href={PLAY_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#1d69d8] px-7 text-base font-bold text-white shadow-sm transition hover:bg-[#1558bd]"
-              >
-                Preuzmi na Google Play
-              </a>
-              <a
-                href="#tok"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#d8d3ca] bg-white px-7 text-base font-bold text-[#303133] shadow-sm transition hover:border-[#b9b2a5]"
-              >
-                Kako radi
-              </a>
-            </div>
-          </div>
-
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-[270px] top-[360px] z-0 h-[360px] w-[560px] rotate-[-13deg] rounded-[50%] bg-[#dfe9ff] blur-3xl sm:-right-[290px] sm:top-[390px] sm:h-[410px] sm:w-[700px] lg:top-[120px] lg:h-[440px] lg:w-[760px] lg:right-[calc((900px-100vw)/2-90px)]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-[330px] top-[540px] z-0 h-[160px] w-[600px] rotate-[-13deg] rounded-[50%] bg-[#94836c]/22 blur-2xl sm:-right-[370px] sm:top-[615px] sm:h-[190px] sm:w-[760px] lg:top-[480px] lg:right-[calc((900px-100vw)/2-150px)]"
-          />
-          <div
-            className="pointer-events-none absolute -right-[200px] top-[360px] z-0 w-[380px] origin-center rounded-[46px] border border-black/10 bg-[#11141d] p-3 shadow-[34px_42px_90px_rgba(31,48,80,0.24)] sm:-right-[240px] sm:top-[380px] sm:w-[470px] md:-right-[260px] md:w-[520px] lg:top-[80px] lg:w-[560px] lg:right-[calc((900px-100vw)/2-70px)]"
-            style={{
-              transform:
-                "perspective(1100px) rotateX(34deg) rotateY(-16deg) rotateZ(-14deg)",
-            }}
-          >
-            <div className="overflow-hidden rounded-[36px]">
-              <Image
-                src="/etefter-app-overview.jpg"
-                alt="eTefter aplikacija sa poslovima, dugovanjima i aktivnostima"
-                width={945}
-                height={2048}
-                preload
-                sizes="(max-width: 640px) 430px, (max-width: 1024px) 560px, 610px"
-                className="h-auto w-full"
-              />
-            </div>
-          </div>
         </div>
-      </section>
-
-      <section
-        id="pregled"
-        className="border-y border-[#e6e1d8] bg-white px-5 py-18 sm:px-8"
-      >
-        <div className="mx-auto max-w-[900px]">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-bold text-[#1d69d8]">Jednostavno jako</p>
-            <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
-              Sve što ti treba da dan ne pobegne.
-            </h2>
-            <p className="mt-5 text-lg leading-8 text-[#666]">
-              eTefter je napravljen za ljude koji rade posao, ne za ljude koji
-              vole administraciju.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {highlights.map((item) => (
-              <article
-                key={item.title}
-                className="rounded-[8px] border border-[#e6e1d8] bg-[#fbfaf7] p-7"
-              >
-                <h3 className="text-2xl font-extrabold tracking-tight">
-                  {item.title}
-                </h3>
-                <p className="mt-4 text-base leading-7 text-[#666]">
-                  {item.text}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="tok" className="px-5 py-20 sm:px-8">
-        <div className="mx-auto grid max-w-[900px] gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-          <div>
-            <p className="text-sm font-bold text-[#1d69d8]">Tok rada</p>
-            <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
-              Od dogovora do naplate, bez preskakanja.
-            </h2>
-            <p className="mt-5 text-lg leading-8 text-[#666]">
-              Kao dobar tefter, samo uredniji: svaki posao ima mesto, svaka
-              uplata ima kontekst, svaki dug je vidljiv.
-            </p>
-          </div>
-          <div className="rounded-[8px] border border-[#e6e1d8] bg-white p-3 shadow-sm">
-            {workflow.map((step, index) => (
-              <div
-                key={step}
-                className="grid grid-cols-[56px_1fr] items-start border-b border-[#eee8df] px-4 py-6 last:border-b-0"
-              >
-                <span className="font-mono text-sm font-bold text-[#8ca5d7]">
-                  0{index + 1}
-                </span>
-                <p className="text-xl font-bold leading-snug text-[#26272a]">
-                  {step}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="utisci"
-        className="border-y border-[#e6e1d8] bg-[#f2f7ff] px-5 py-18 sm:px-8"
-      >
-        <div className="mx-auto max-w-[900px]">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-bold text-[#1d69d8]">
-              Napravljeno za stvaran rad
-            </p>
-            <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
-              Mirniji početak dana. Jasniji kraj dana.
-            </h2>
-          </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
-            {quotes.map((item) => (
-              <figure
-                key={item.author}
-                className="rounded-[8px] border border-[#dbe7fb] bg-white p-7 shadow-sm"
-              >
-                <blockquote className="text-xl font-semibold leading-8 text-[#26272a]">
-                  “{item.quote}”
-                </blockquote>
-                <figcaption className="mt-6 text-sm font-bold text-[#1d69d8]">
-                  {item.author}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="px-5 py-18 text-center sm:px-8">
-        <div className="mx-auto max-w-[900px]">
-          <h2 className="text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
-            Probaj eTefter na sledećem poslu.
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl text-lg leading-8 text-[#666]">
-            Dovoljno lagan za svaki dan, dovoljno pregledan da ne izgubiš
-            naplatu iz vida.
-          </p>
-          <a
-            href={PLAY_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-[#1d69d8] px-7 text-base font-bold text-white shadow-sm transition hover:bg-[#1558bd]"
-          >
-            Preuzmi na Google Play
-          </a>
-        </div>
-      </section>
+      </footer>
     </main>
   );
 }
