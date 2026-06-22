@@ -2,32 +2,41 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-
-const PLAY_STORE_URL =
-  "https://play.google.com/store/apps/details?id=com.denis.tefter";
-
-const pricingFeatures = {
-  monthly: [
-    "Neograničen broj poslova i klijenata nakon prva 3",
-    "Fleksibilnost - otkažite bilo kada kroz Google Play",
-  ],
-  yearly: [
-    "Neograničen broj poslova i klijenata tokom cele godine",
-    "Najisplativija opcija za stabilan biznis",
-  ],
-};
+import { GooglePlayBadge } from "./google-play-badge";
 
 type BillingCycle = "monthly" | "yearly";
 
-export function PricingOffer() {
+export function PricingOffer({ locale = "sr" }: { locale?: "sr" | "en" }) {
   const [billingCycle, setBillingCycle] = useState<BillingCycle>("yearly");
   const reduceMotion = useReducedMotion();
   const isYearly = billingCycle === "yearly";
+  const isEnglish = locale === "en";
+  const pricingFeatures = isEnglish
+    ? {
+        monthly: [
+          "Unlimited jobs and clients after the first 3",
+          "Flexible — cancel anytime through Google Play",
+        ],
+        yearly: [
+          "Unlimited jobs and clients for the entire year",
+          "The best value for an established business",
+        ],
+      }
+    : {
+        monthly: [
+          "Neograničen broj poslova i klijenata nakon prva 3",
+          "Fleksibilnost - otkažite bilo kada kroz Google Play",
+        ],
+        yearly: [
+          "Neograničen broj poslova i klijenata tokom cele godine",
+          "Najisplativija opcija za stabilan biznis",
+        ],
+      };
 
   return (
     <div className="w-full max-w-[520px] lg:ml-auto">
       <div
-        aria-label="Izaberite period plaćanja"
+        aria-label={isEnglish ? "Choose billing period" : "Izaberite period plaćanja"}
         className="inline-flex rounded-full border border-white/15 p-1 text-sm text-[#7E7E86]"
         role="group"
       >
@@ -50,7 +59,7 @@ export function PricingOffer() {
               }
             />
           ) : null}
-          <span className="relative z-10">Mesečno</span>
+          <span className="relative z-10">{isEnglish ? "Monthly" : "Mesečno"}</span>
         </button>
         <button
           type="button"
@@ -71,7 +80,7 @@ export function PricingOffer() {
               }
             />
           ) : null}
-          <span className="relative z-10">Godišnje</span>
+          <span className="relative z-10">{isEnglish ? "Yearly" : "Godišnje"}</span>
         </button>
       </div>
 
@@ -80,12 +89,12 @@ export function PricingOffer() {
           {isYearly ? "70€" : "10€"}
         </p>
         <p className="pb-2 text-base text-[#7E7E86]">
-          / {isYearly ? "godišnje" : "mesečno"}
+          / {isYearly ? (isEnglish ? "year" : "godišnje") : (isEnglish ? "month" : "mesečno")}
         </p>
       </motion.div>
       {isYearly ? (
         <p className="mt-4 text-sm leading-6 text-[#7E7E86]">
-          Ušteda 50€ u odnosu na mesečni nivo.
+          {isEnglish ? "Save €50 compared with monthly billing." : "Ušteda 50€ u odnosu na mesečni nivo."}
         </p>
       ) : null}
 
@@ -108,19 +117,15 @@ export function PricingOffer() {
         ))}
       </motion.ul>
 
-      <motion.a
-        href={PLAY_STORE_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        whileHover={reduceMotion ? undefined : { y: -2, scale: 1.012 }}
-        whileTap={reduceMotion ? undefined : { scale: 0.985 }}
-        transition={{ duration: 0.18 }}
-        className="shine-button mt-10 inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 text-base font-semibold text-[#1B1D26] transition duration-200 hover:bg-[#F5F5F7]"
-      >
-        Preuzmi na Google Play
-      </motion.a>
+      <GooglePlayBadge
+        locale={locale}
+        ariaLabel={isEnglish ? "Get eTefter on Google Play" : "Preuzmite eTefter na Google Play prodavnici"}
+        className="mt-8"
+      />
       <p className="mt-4 text-xs leading-6 text-[#7E7E86]">
-        Prva 3 posla i 3 klijenta su besplatni. Bez unosa kartice.
+        {isEnglish
+          ? "Your first 3 jobs and 3 clients are free. No card required."
+          : "Prva 3 posla i 3 klijenta su besplatni. Bez unosa kartice."}
       </p>
     </div>
   );

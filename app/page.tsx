@@ -1,44 +1,116 @@
 import Image from "next/image";
-import { FadeUp, MotionAnchor, Reveal } from "./motion-primitives";
+import { FadeUp, Reveal } from "./motion-primitives";
+import { GooglePlayBadge } from "./google-play-badge";
+import { PhoneFrame } from "./phone-frame";
 import { PricingOffer } from "./pricing-offer";
 import { SiteHeader } from "./site-header";
 
-const PLAY_STORE_URL =
-  "https://play.google.com/store/apps/details?id=com.denis.tefter";
+export type Locale = "sr" | "en";
 
-const featureCopy = [
-  {
-    eyebrow: "ORGANIZACIJA",
-    title: "Aktivni poslovi pod kontrolom.",
-    text: "Pratite statuse, rokove i napomene za svaki posao bez prebacivanja kroz poruke i beleške. eTefter pretvara terenski haos u čistu listu prioriteta.",
+const homepageCopy = {
+  sr: {
+    downloadAria: "Preuzmite eTefter na Google Play prodavnici",
+    heroLabel: "POSAO · KLIJENTI · NAPLATA",
+    heroTitle: "Savršenstvo u svakom zapisu.",
+    heroText: "Evidencija klijenata, poslova i dugovanja za moderne majstore. Preuzmite aplikaciju i dovedite svoj posao u red.",
+    featuresLabel: "KARAKTERISTIKE",
+    featuresTitle: "Sve što treba da posao ne pobegne.",
+    features: [
+      {
+        eyebrow: "ORGANIZACIJA",
+        title: "Aktivni poslovi pod kontrolom.",
+        text: "Pratite statuse, rokove i napomene za svaki posao bez prebacivanja kroz poruke i beleške. eTefter pretvara terenski haos u čistu listu prioriteta.",
+      },
+      {
+        eyebrow: "FINANSIJE",
+        title: "Naplatite svaki rad, bez neprijatnosti.",
+        text: "Jasan i miran pregled otvorenih računa. Pošaljite podsetnik klijentu jednim tapom. Vaš posao je pod vašom kontrolom.",
+      },
+    ],
+    alts: {
+      jobs: "Ekran eTefter aplikacije sa listom aktivnih poslova.",
+      clients: "Ekran eTefter aplikacije sa listom klijenata.",
+      debts: "Ekran eTefter aplikacije sa pregledom dugovanja.",
+      jobDetail: "Ekran eTefter aplikacije sa detaljima posla, računom i naplatom.",
+    },
+    offlineTitle: "Radi svuda. Čak i kad nema mreže.",
+    offlineText: "Podaci se čuvaju lokalno na vašem telefonu kako biste mogli da radite u podrumu, radionici ili na terenu bez interneta. Čim se povežete, sve se bezbedno sinhronizuje sa cloud-om.",
+    pricingLabel: "PROBAJTE BESPLATNO",
+    pricingTitle: "Prva 3 posla su na naš račun.",
+    pricingText: "Preuzmite aplikaciju i testirajte eTefter bez ikakvih obaveza. Prva 3 posla i 3 klijenta su potpuno besplatni, kako biste se uverili da je ovo pravi alat za vas. Bez skrivenih troškova i bez unosa kartice.",
+    testimonialsLabel: "ISKUSTVA KORISNIKA",
+    testimonialsTitle: "Napravljeno za ljude koji rade na terenu.",
+    testimonials: [
+      {
+        quote: "Pre eTeftera sam dugovanja tražio po porukama. Sada na kraju dana tačno znam ko je platio, šta je ostalo i koji posao je sledeći.",
+        author: "Milan Petrović",
+        role: "Vodoinstalater",
+      },
+      {
+        quote: "Najviše mi znači što mogu da unesem posao odmah na terenu. Nema večernjeg prepisivanja iz beležnice i nema zaboravljenih uplata.",
+        author: "Servis klima uređaja",
+        role: "Samostalni majstor",
+      },
+      {
+        quote: "Jednostavno je dovoljno da ga koristim svaki dan. Klijenti, poslovi i naplata su mi konačno na jednom mestu.",
+        author: "Nikola Jovanović",
+        role: "Elektro radovi",
+      },
+    ],
+    footer: { features: "Karakteristike", privacy: "Privatnost", terms: "Uslovi korišćenja" },
   },
-  {
-    eyebrow: "FINANSIJE",
-    title: "Naplatite svaki rad, bez neprijatnosti.",
-    text: "Jasan i miran pregled otvorenih računa. Pošaljite podsetnik klijentu jednim tapom. Vaš posao je pod vašom kontrolom.",
+  en: {
+    downloadAria: "Get eTefter on Google Play",
+    heroLabel: "JOBS · CLIENTS · PAYMENTS",
+    heroTitle: "Every detail, perfectly recorded.",
+    heroText: "Clients, jobs and outstanding payments for modern tradespeople. Get the app and bring order to your business.",
+    featuresLabel: "FEATURES",
+    featuresTitle: "Everything you need to keep work on track.",
+    features: [
+      {
+        eyebrow: "ORGANIZATION",
+        title: "Keep every active job under control.",
+        text: "Track statuses, deadlines and notes for every job without digging through messages and scraps of paper. eTefter turns fieldwork chaos into a clear list of priorities.",
+      },
+      {
+        eyebrow: "FINANCES",
+        title: "Get paid for every job, without the awkwardness.",
+        text: "A calm, clear view of every outstanding invoice. Send a client reminder with one tap and stay in control of your business.",
+      },
+    ],
+    alts: {
+      jobs: "eTefter app screen showing active jobs.",
+      clients: "eTefter app screen showing clients.",
+      debts: "eTefter app screen showing outstanding payments.",
+      jobDetail: "eTefter app screen showing job details, invoice and payments.",
+    },
+    offlineTitle: "Works everywhere. Even when the network doesn't.",
+    offlineText: "Your data is stored locally on your phone, so you can keep working in a basement, workshop or out in the field without internet access. Once you're connected, everything syncs securely to the cloud.",
+    pricingLabel: "TRY IT FOR FREE",
+    pricingTitle: "Your first 3 jobs are on us.",
+    pricingText: "Download the app and try eTefter with no commitment. Your first 3 jobs and 3 clients are completely free, so you can see if it fits your work. No hidden costs and no card required.",
+    testimonialsLabel: "CUSTOMER STORIES",
+    testimonialsTitle: "Built for people who work in the field.",
+    testimonials: [
+      {
+        quote: "Before eTefter, I searched through messages to find unpaid work. Now I know exactly who has paid, what is still outstanding and which job comes next.",
+        author: "Milan Petrović",
+        role: "Plumber",
+      },
+      {
+        quote: "What matters most is being able to record a job immediately on site. No copying notes in the evening and no forgotten payments.",
+        author: "Air conditioning service",
+        role: "Independent tradesperson",
+      },
+      {
+        quote: "It's simple enough to use every day. My clients, jobs and payments are finally in one place.",
+        author: "Nikola Jovanović",
+        role: "Electrical services",
+      },
+    ],
+    footer: { features: "Features", privacy: "Privacy", terms: "Terms of use" },
   },
-];
-
-const testimonials = [
-  {
-    quote:
-      "Pre eTeftera sam dugovanja tražio po porukama. Sada na kraju dana tačno znam ko je platio, šta je ostalo i koji posao je sledeći.",
-    author: "Milan Petrović",
-    role: "Vodoinstalater",
-  },
-  {
-    quote:
-      "Najviše mi znači što mogu da unesem posao odmah na terenu. Nema večernjeg prepisivanja iz beležnice i nema zaboravljenih uplata.",
-    author: "Servis klima uređaja",
-    role: "Samostalni majstor",
-  },
-  {
-    quote:
-      "Jednostavno je dovoljno da ga koristim svaki dan. Klijenti, poslovi i naplata su mi konačno na jednom mestu.",
-    author: "Nikola Jovanović",
-    role: "Elektro radovi",
-  },
-];
+} as const;
 
 const appScreens = {
   jobs: "/screens/jobs.jpg",
@@ -65,91 +137,34 @@ function AppIcon({ className = "" }: { className?: string }) {
   );
 }
 
-function GooglePlayBadge({ className = "" }: { className?: string }) {
-  return (
-    <MotionAnchor
-      href={PLAY_STORE_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Preuzmite eTefter na Google Play prodavnici"
-      className={`shine-button inline-flex min-h-14 items-center gap-3 rounded-[12px] border border-white/18 bg-[#151721] px-5 text-left text-[#F5F5F7] shadow-[0_18px_50px_rgba(0,0,0,0.35)] transition duration-200 hover:border-white/34 hover:bg-[#20232D] ${className}`}
-    >
-      <span
-        aria-hidden="true"
-        className="relative block h-8 w-7 overflow-hidden rounded-[6px]"
-      >
-        <span className="absolute left-0 top-1/2 h-6 w-6 -translate-y-1/2 rotate-45 rounded-[4px] border border-white/55" />
-        <span className="absolute left-[9px] top-1/2 h-3 w-3 -translate-y-1/2 rotate-45 bg-[#F5F5F7]" />
-      </span>
-      <span className="flex flex-col leading-none">
-        <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#A8A8AF]">
-          Get it on
-        </span>
-        <span className="mt-1 text-[20px] font-semibold tracking-tight">
-          Google Play
-        </span>
-      </span>
-    </MotionAnchor>
-  );
-}
-
-function PhoneFrame({
-  src,
-  alt,
-  className = "",
-}: {
-  src: string;
-  alt: string;
-  className?: string;
-}) {
-  return (
-    <div className={`phone-frame ${className}`}>
-      <span className="phone-side phone-side-left" />
-      <span className="phone-side phone-side-right" />
-      <span className="phone-camera" />
-      <div className="phone-screen">
-        <Image
-          src={src}
-          alt={alt}
-          width={945}
-          height={2048}
-          sizes="(max-width: 768px) 68vw, 300px"
-          className="h-auto w-full"
-        />
-        <span className="phone-glass" />
-      </div>
-    </div>
-  );
-}
-
-function WorkPhones() {
+function WorkPhones({ alts }: { alts: { jobs: string; clients: string } }) {
   return (
     <div className="phone-stage phone-stage-work">
       <PhoneFrame
         src={appScreens.jobs}
-        alt="Ekran eTefter aplikacije sa listom aktivnih poslova."
+        alt={alts.jobs}
         className="phone-primary"
       />
       <PhoneFrame
         src={appScreens.clients}
-        alt="Ekran eTefter aplikacije sa listom klijenata."
+        alt={alts.clients}
         className="phone-secondary"
       />
     </div>
   );
 }
 
-function MoneyPhones() {
+function MoneyPhones({ alts }: { alts: { debts: string; jobDetail: string } }) {
   return (
     <div className="phone-stage phone-stage-money">
       <PhoneFrame
         src={appScreens.debts}
-        alt="Ekran eTefter aplikacije sa pregledom dugovanja."
+        alt={alts.debts}
         className="phone-primary"
       />
       <PhoneFrame
         src={appScreens.jobDetail}
-        alt="Ekran eTefter aplikacije sa detaljima posla, računom i naplatom."
+        alt={alts.jobDetail}
         className="phone-secondary"
       />
     </div>
@@ -164,33 +179,38 @@ function LinearBridge({ className = "" }: { className?: string }) {
   );
 }
 
-export default function Home() {
-  return (
-    <main className="min-h-screen bg-[#1B1D26] font-sans text-[#F5F5F7]">
-      <SiteHeader />
+export function HomePage({ locale }: { locale: Locale }) {
+  const copy = homepageCopy[locale];
+  const isEnglish = locale === "en";
 
-      <section className="relative overflow-hidden px-5 pb-20 pt-32 text-center sm:px-8 sm:pt-40">
+  return (
+    <main lang={locale} className="things-refresh min-h-screen bg-[#15161C] font-sans text-[#F5F5F7]">
+      <SiteHeader locale={locale} />
+
+      <section className="things-hero relative overflow-hidden px-5 pb-24 pt-32 text-center sm:px-8 sm:pb-28 sm:pt-40">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-52 bg-[linear-gradient(180deg,rgba(27,29,38,0)_0%,rgba(13,14,20,0.68)_58%,rgba(11,11,15,1)_100%)]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-52 bg-[linear-gradient(180deg,rgba(21,22,28,0)_0%,rgba(18,19,25,0.72)_58%,rgba(16,17,22,1)_100%)]"
         />
         <div className="relative z-10 mx-auto max-w-4xl">
           <FadeUp>
             <AppIcon className="mx-auto mb-9 size-[120px] sm:size-[148px]" />
           </FadeUp>
           <FadeUp delay={0.08}>
-            <h1 className="mx-auto max-w-[900px] bg-gradient-to-r from-[#F5F5F7] to-[#A8A8AF] bg-clip-text text-[44px] font-bold leading-[1.04] text-transparent sm:text-[56px] md:text-[64px]">
-              Savršenstvo u svakom zapisu.
+            <p className="mb-5 font-mono text-[10px] font-semibold tracking-[0.2em] text-[#A7B5FF] sm:text-[11px]">
+              {copy.heroLabel}
+            </p>
+            <h1 className="mx-auto max-w-[900px] text-[44px] font-bold leading-[1.04] tracking-[-0.045em] text-[#F7F7FA] sm:text-[56px] md:text-[64px]">
+              {copy.heroTitle}
             </h1>
           </FadeUp>
           <FadeUp delay={0.16}>
             <p className="mx-auto mt-6 max-w-[600px] text-[18px] font-normal leading-8 text-[#7E7E86] sm:text-[20px]">
-              Evidencija klijenata, poslova i dugovanja za moderne majstore.
-              Preuzmite aplikaciju i dovedite svoj posao u red.
+              {copy.heroText}
             </p>
           </FadeUp>
           <FadeUp className="mt-9 flex justify-center" delay={0.24}>
-            <GooglePlayBadge />
+            <GooglePlayBadge locale={locale} ariaLabel={copy.downloadAria} eager />
           </FadeUp>
         </div>
       </section>
@@ -198,34 +218,34 @@ export default function Home() {
       <LinearBridge />
 
       <section
-        id="karakteristike"
-        className="section-glow section-panel bg-[#0B0B0F] px-5 py-28 sm:px-8 lg:py-36"
+        id={isEnglish ? "features" : "karakteristike"}
+        className="things-section things-section-deep section-panel px-5 py-28 sm:px-8 lg:py-40"
       >
         <div className="mx-auto max-w-6xl">
           <Reveal className="mx-auto max-w-2xl text-center">
             <p className="font-mono text-[11px] font-bold leading-none tracking-[0.22em] text-[#A7B5FF]">
-              KARAKTERISTIKE
+              {copy.featuresLabel}
             </p>
-            <h2 className="mt-5 bg-gradient-to-r from-[#F5F5F7] to-[#A8A8AF] bg-clip-text text-[36px] font-bold leading-tight text-transparent sm:text-[46px]">
-              Sve što treba da posao ne pobegne.
+            <h2 className="mt-5 text-[36px] font-bold leading-tight tracking-[-0.035em] text-[#F2F2F5] sm:text-[46px]">
+              {copy.featuresTitle}
             </h2>
           </Reveal>
 
-          <div className="mt-18 space-y-28 lg:mt-20 lg:space-y-32">
+          <div className="mt-18 space-y-32 lg:mt-24 lg:space-y-40">
             <Reveal>
               <section className="feature-showcase grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:items-center lg:gap-16">
                 <div className="max-w-xl">
                   <p className="font-mono text-[11px] font-bold tracking-[0.2em] text-[#A7B5FF]">
-                    {featureCopy[0].eyebrow}
+                    01 · {copy.features[0].eyebrow}
                   </p>
                   <h3 className="mt-4 bg-gradient-to-r from-white to-[#B8BCC8] bg-clip-text text-[32px] font-bold leading-tight text-transparent sm:text-[38px]">
-                    {featureCopy[0].title}
+                    {copy.features[0].title}
                   </h3>
                   <p className="mt-5 text-base leading-7 text-[#8F95A3]">
-                    {featureCopy[0].text}
+                    {copy.features[0].text}
                   </p>
                 </div>
-                <WorkPhones />
+                <WorkPhones alts={copy.alts} />
               </section>
             </Reveal>
 
@@ -233,17 +253,17 @@ export default function Home() {
               <section className="feature-showcase grid gap-12 lg:grid-cols-[1.18fr_0.82fr] lg:items-center lg:gap-16">
                 <div className="lg:order-2 lg:ml-auto lg:max-w-xl">
                   <p className="font-mono text-[11px] font-bold tracking-[0.2em] text-[#A7B5FF]">
-                    {featureCopy[1].eyebrow}
+                    02 · {copy.features[1].eyebrow}
                   </p>
                   <h3 className="mt-4 bg-gradient-to-r from-white to-[#B8BCC8] bg-clip-text text-[32px] font-bold leading-tight text-transparent sm:text-[38px]">
-                    {featureCopy[1].title}
+                    {copy.features[1].title}
                   </h3>
                   <p className="mt-5 text-base leading-7 text-[#8F95A3]">
-                    {featureCopy[1].text}
+                    {copy.features[1].text}
                   </p>
                 </div>
                 <div className="lg:order-1">
-                  <MoneyPhones />
+                  <MoneyPhones alts={copy.alts} />
                 </div>
               </section>
             </Reveal>
@@ -254,19 +274,17 @@ export default function Home() {
       <LinearBridge className="linear-bridge-soft" />
 
       <section
-        id="o-aplikaciji"
-        className="section-panel px-5 py-28 text-center sm:px-8 lg:py-36"
+        id={isEnglish ? "about" : "o-aplikaciji"}
+        className="things-section things-section-calm section-panel px-5 py-28 text-center sm:px-8 lg:py-40"
       >
         <Reveal className="mx-auto max-w-[760px]">
           <h2 className="text-[34px] font-bold leading-tight text-[#F5F5F7] sm:text-[40px]">
             <span className="bg-gradient-to-r from-[#F5F5F7] to-[#A8A8AF] bg-clip-text text-transparent">
-              Radi svuda. Čak i kad nema mreže.
+              {copy.offlineTitle}
             </span>
           </h2>
           <p className="mx-auto mt-6 max-w-[680px] text-lg font-normal leading-8 text-[#7E7E86]">
-            Podaci se čuvaju lokalno na vašem telefonu kako biste mogli da
-            radite u podrumu, radionici ili na terenu bez interneta. Čim se
-            povežete, sve se bezbedno sinhronizuje sa cloud-om.
+            {copy.offlineText}
           </p>
         </Reveal>
       </section>
@@ -274,46 +292,43 @@ export default function Home() {
       <LinearBridge className="linear-bridge-blue" />
 
       <section
-        id="cena"
-        className="section-glow section-panel bg-[#20232D]/45 px-5 py-28 sm:px-8 lg:py-36"
+        id={isEnglish ? "pricing" : "cena"}
+        className="things-section things-section-price section-panel px-5 py-28 sm:px-8 lg:py-40"
       >
         <div className="mx-auto grid max-w-6xl gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-24">
           <Reveal>
             <p className="font-mono text-[11px] font-bold leading-none tracking-[0.22em] text-[#A7B5FF]">
-              PROBAJTE BESPLATNO
+              {copy.pricingLabel}
             </p>
             <h2 className="mt-5 max-w-[520px] bg-gradient-to-r from-[#F5F5F7] to-[#A8A8AF] bg-clip-text text-[34px] font-bold leading-tight text-transparent sm:text-[40px]">
-              Prva 3 posla su na naš račun.
+              {copy.pricingTitle}
             </h2>
             <p className="mt-6 max-w-[520px] text-base font-normal leading-7 text-[#7E7E86]">
-              Preuzmite aplikaciju i testirajte eTefter bez ikakvih obaveza.
-              Prva 3 posla i 3 klijenta su potpuno besplatni, kako biste se
-              uverili da je ovo pravi alat za vas. Bez skrivenih troškova i bez
-              unosa kartice.
+              {copy.pricingText}
             </p>
           </Reveal>
 
           <Reveal delay={0.08}>
-            <PricingOffer />
+            <PricingOffer locale={locale} />
           </Reveal>
         </div>
       </section>
 
       <LinearBridge />
 
-      <section className="section-panel bg-[#0B0B0F] px-5 py-28 sm:px-8 lg:py-36">
+      <section className="things-section things-section-deep section-panel px-5 py-28 sm:px-8 lg:py-40">
         <div className="mx-auto max-w-6xl">
           <Reveal className="mx-auto max-w-2xl text-center">
             <p className="font-mono text-[11px] font-bold leading-none tracking-[0.22em] text-[#A7B5FF]">
-              ISKUSTVA KORISNIKA
+              {copy.testimonialsLabel}
             </p>
             <h2 className="mt-5 bg-gradient-to-r from-[#F5F5F7] to-[#A8A8AF] bg-clip-text text-[34px] font-bold leading-tight text-transparent sm:text-[40px]">
-              Napravljeno za ljude koji rade na terenu.
+              {copy.testimonialsTitle}
             </h2>
           </Reveal>
 
           <div className="mt-14 grid gap-5 md:grid-cols-3">
-            {testimonials.map((item, index) => (
+            {copy.testimonials.map((item, index) => (
               <Reveal key={item.author} delay={index * 0.08}>
                 <figure className="h-full border-t border-white/10 pt-6 text-left">
                   <blockquote className="text-lg font-medium leading-8 text-[#F5F5F7]/92">
@@ -336,18 +351,22 @@ export default function Home() {
         <div className="mx-auto flex max-w-6xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p>eTefter © 2026.</p>
           <div className="flex gap-6">
-            <a href="#" className="transition-colors hover:text-[#F5F5F7]">
-              Podrška
+            <a href={isEnglish ? "/en/features" : "/features"} className="transition-colors hover:text-[#F5F5F7]">
+              {copy.footer.features}
             </a>
-            <a href="#" className="transition-colors hover:text-[#F5F5F7]">
-              Privatnost
+            <a href={isEnglish ? "/en/privacy" : "/privacy"} className="transition-colors hover:text-[#F5F5F7]">
+              {copy.footer.privacy}
             </a>
-            <a href="#" className="transition-colors hover:text-[#F5F5F7]">
-              Twitter / X
+            <a href={isEnglish ? "/en/terms" : "/terms"} className="transition-colors hover:text-[#F5F5F7]">
+              {copy.footer.terms}
             </a>
           </div>
         </div>
       </footer>
     </main>
   );
+}
+
+export default function Home() {
+  return <HomePage locale="sr" />;
 }
