@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import { EnglishLegalPage, type LegalSection } from "../legal-page";
+import { createPageMetadata } from "../../seo";
 
 const DELETE_REQUEST_URL = "mailto:podrska@etefter.app?subject=eTefter%20account%20deletion%20request&body=Hello%2C%0A%0AI%20would%20like%20to%20delete%20my%20eTefter%20account%20and%20associated%20data.%0A%0AAccount%20email%3A%20%0AUsername%20(optional)%3A%20%0A%0AThank%20you.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Delete account | eTefter",
   description: "Instructions for requesting deletion of an eTefter account and its associated data.",
-};
+  path: "/en/delete-account",
+  locale: "en",
+  alternatePath: "/delete-account",
+});
 
 const sections: LegalSection[] = [
   {

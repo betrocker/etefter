@@ -1,6 +1,6 @@
-import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
+import { SiteFooter } from "../site-footer";
+import { SiteHeader } from "../site-header";
 
 export type LegalSection = {
   title: string;
@@ -33,20 +33,11 @@ export function EnglishLegalPage({
 }) {
   return (
     <main lang="en" className="min-h-screen bg-[#0B0B0F] text-[#F5F5F7]">
-      <header className="border-b border-white/[0.07] bg-[#0B0B0F]/85 px-5 py-4 backdrop-blur-xl sm:px-8">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4">
-          <Link href="/en" className="flex items-center gap-2.5 text-[18px] font-semibold leading-none" aria-label="eTefter home">
-            <span className="relative size-7 overflow-hidden rounded-[7px]">
-              <Image src="/etefter-logo-3d.png" alt="" width={34} height={34} className="absolute left-1/2 top-1/2 size-[34px] max-w-none -translate-x-1/2 -translate-y-1/2" />
-            </span>
-            <span>eTefter</span>
-          </Link>
-          <div className="flex items-center gap-4">
-            <Link href={serbianHref} hrefLang="sr" className="font-mono text-[11px] font-semibold tracking-[0.1em] text-[#A7B5FF] transition-colors hover:text-white">SR</Link>
-            <Link href="/en" className="text-sm text-[#8F919B] transition-colors hover:text-white">← Back home</Link>
-          </div>
-        </nav>
-      </header>
+      <SiteHeader
+        locale="en"
+        sectionLinks="absolute"
+        languageHref={serbianHref}
+      />
 
       <section className="relative overflow-hidden px-5 pb-20 pt-20 sm:px-8 sm:pb-24 sm:pt-28">
         <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-[430px] w-[900px] max-w-[110vw] -translate-x-1/2 bg-[radial-gradient(ellipse_at_top,rgba(105,124,255,0.16),transparent_66%)]" />
@@ -83,15 +74,7 @@ export function EnglishLegalPage({
         </div>
       </section>
 
-      <footer className="border-t border-white/[0.06] px-5 py-8 text-xs text-[#7E7E86] sm:px-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
-          <p>eTefter © 2026.</p>
-          <div className="flex gap-6">
-            <Link href="/en/privacy" className="transition-colors hover:text-white">Privacy</Link>
-            <Link href="/en/terms" className="transition-colors hover:text-white">Terms of use</Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter locale="en" />
     </main>
   );
 }

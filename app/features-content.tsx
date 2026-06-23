@@ -1,7 +1,7 @@
-import Image from "next/image";
-import Link from "next/link";
 import { GooglePlayBadge } from "./google-play-badge";
 import { PhoneFrame } from "./phone-frame";
+import { SiteFooter } from "./site-footer";
+import { SiteHeader } from "./site-header";
 import type { Locale } from "./page";
 
 const copy = {
@@ -89,8 +89,6 @@ const copy = {
     ctaTitle: "Najlakše je kada ga probaš na svom sledećem poslu.",
     ctaText: "Prva 3 posla i 3 klijenta su besplatni. Bez kartice i bez obaveze.",
     downloadAria: "Preuzmite eTefter na Google Play prodavnici",
-    privacy: "Privatnost",
-    terms: "Uslovi korišćenja",
   },
   en: {
     metaLabel: "FEATURES AND GESTURES",
@@ -176,8 +174,6 @@ const copy = {
     ctaTitle: "The easiest way to understand it is on your next job.",
     ctaText: "Your first 3 jobs and 3 clients are free. No card and no commitment.",
     downloadAria: "Get eTefter on Google Play",
-    privacy: "Privacy",
-    terms: "Terms of use",
   },
 } as const;
 
@@ -197,20 +193,11 @@ export function FeaturesPage({ locale }: { locale: Locale }) {
 
   return (
     <main lang={locale} className="things-refresh min-h-screen bg-[#15161C] text-[#F5F5F7]">
-      <header className="border-b border-white/[0.07] bg-[#15161C]/88 px-5 py-4 backdrop-blur-xl sm:px-8">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4">
-          <Link href={isEnglish ? "/en" : "/"} className="flex items-center gap-2.5 text-[18px] font-semibold leading-none" aria-label={isEnglish ? "eTefter home" : "eTefter početna"}>
-            <span className="relative size-7 overflow-hidden rounded-[7px]">
-              <Image src="/etefter-logo-3d.png" alt="" width={34} height={34} className="absolute left-1/2 top-1/2 size-[34px] max-w-none -translate-x-1/2 -translate-y-1/2" />
-            </span>
-            <span>eTefter</span>
-          </Link>
-          <div className="flex items-center gap-4">
-            <Link href={isEnglish ? "/features" : "/en/features"} hrefLang={isEnglish ? "sr" : "en"} aria-label={text.languageAria} className="font-mono text-[11px] font-semibold tracking-[0.1em] text-[#A7B5FF] transition-colors hover:text-white">{text.language}</Link>
-            <Link href={isEnglish ? "/en" : "/"} className="text-sm text-[#8F919B] transition-colors hover:text-white">← {text.back}</Link>
-          </div>
-        </nav>
-      </header>
+      <SiteHeader
+        locale={locale}
+        sectionLinks="absolute"
+        languageHref={isEnglish ? "/features" : "/en/features"}
+      />
 
       <section className="features-hero relative overflow-hidden px-5 pb-24 pt-20 text-center sm:px-8 sm:pb-32 sm:pt-28">
         <div className="relative mx-auto max-w-4xl">
@@ -254,9 +241,7 @@ export function FeaturesPage({ locale }: { locale: Locale }) {
         <GooglePlayBadge locale={locale} ariaLabel={text.downloadAria} className="mt-7" />
       </section>
 
-      <footer className="border-t border-white/[0.06] bg-[#101116] px-5 py-8 text-xs text-[#7E7E86] sm:px-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4"><p>eTefter © 2026.</p><div className="flex gap-6"><Link href={isEnglish ? "/en/privacy" : "/privacy"} className="transition-colors hover:text-white">{text.privacy}</Link><Link href={isEnglish ? "/en/terms" : "/terms"} className="transition-colors hover:text-white">{text.terms}</Link></div></div>
-      </footer>
+      <SiteFooter locale={locale} />
     </main>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import type { ReactNode } from "react";
-import type { HTMLMotionProps } from "motion/react";
 import { motion, useReducedMotion } from "motion/react";
 
 const easeOut = [0.22, 1, 0.36, 1] as const;
@@ -54,27 +53,5 @@ export function Reveal({
     >
       {children}
     </motion.div>
-  );
-}
-
-export function MotionAnchor({
-  children,
-  className = "",
-  ...props
-}: HTMLMotionProps<"a"> & {
-  children: ReactNode;
-}) {
-  const reduceMotion = useReducedMotion();
-
-  return (
-    <motion.a
-      whileHover={reduceMotion ? undefined : { y: -2, scale: 1.015 }}
-      whileTap={reduceMotion ? undefined : { scale: 0.985 }}
-      transition={{ duration: 0.18, ease: easeOut }}
-      className={className}
-      {...props}
-    >
-      {children}
-    </motion.a>
   );
 }

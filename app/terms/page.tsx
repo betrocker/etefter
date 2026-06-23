@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
+import { createPageMetadata } from "../seo";
+import { SiteFooter } from "../site-footer";
+import { SiteHeader } from "../site-header";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Uslovi korišćenja | eTefter",
   description:
     "Uslovi korišćenja aplikacije eTefter i osnovna prava i obaveze korisnika.",
-};
+  path: "/terms",
+  locale: "sr",
+  alternatePath: "/en/terms",
+});
 
 function List({ items }: { items: string[] }) {
   return (
@@ -42,34 +46,11 @@ function TermsSection({
 export default function TermsPage() {
   return (
     <main className="min-h-screen bg-[#0B0B0F] text-[#F5F5F7]">
-      <header className="border-b border-white/[0.07] bg-[#0B0B0F]/85 px-5 py-4 backdrop-blur-xl sm:px-8">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between">
-          <Link
-            href="/"
-            className="flex items-center gap-2.5 text-[18px] font-semibold leading-none"
-            aria-label="eTefter početna"
-          >
-            <span className="relative size-7 overflow-hidden rounded-[7px]">
-              <Image
-                src="/etefter-logo-3d.png"
-                alt=""
-                width={34}
-                height={34}
-                className="absolute left-1/2 top-1/2 size-[34px] max-w-none -translate-x-1/2 -translate-y-1/2"
-              />
-            </span>
-            <span>eTefter</span>
-          </Link>
-          <div className="flex items-center gap-4">
-            <Link href="/en/terms" hrefLang="en" className="font-mono text-[11px] font-semibold tracking-[0.1em] text-[#A7B5FF] transition-colors hover:text-white">
-              EN
-            </Link>
-            <Link href="/" className="text-sm text-[#8F919B] transition-colors hover:text-white">
-              ← Nazad na početnu
-            </Link>
-          </div>
-        </nav>
-      </header>
+      <SiteHeader
+        locale="sr"
+        sectionLinks="absolute"
+        languageHref="/en/terms"
+      />
 
       <section className="relative overflow-hidden px-5 pb-20 pt-20 sm:px-8 sm:pb-24 sm:pt-28">
         <div
@@ -258,19 +239,7 @@ export default function TermsPage() {
         </div>
       </section>
 
-      <footer className="border-t border-white/[0.06] px-5 py-8 text-xs text-[#7E7E86] sm:px-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
-          <p>eTefter © 2026.</p>
-          <div className="flex gap-6">
-            <Link href="/privacy" className="transition-colors hover:text-white">
-              Privatnost
-            </Link>
-            <Link href="/" className="transition-colors hover:text-white">
-              Početna
-            </Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter locale="sr" />
     </main>
   );
 }

@@ -1,11 +1,23 @@
 import Image from "next/image";
+import type { Metadata } from "next";
 import { FadeUp, Reveal } from "./motion-primitives";
 import { GooglePlayBadge } from "./google-play-badge";
 import { PhoneFrame } from "./phone-frame";
 import { PricingOffer } from "./pricing-offer";
+import { createPageMetadata, SITE_URL } from "./seo";
+import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 
 export type Locale = "sr" | "en";
+
+export const metadata: Metadata = createPageMetadata({
+  title: "eTefter | Dnevni pregled poslova i naplate",
+  description:
+    "eTefter drži poslove, klijente, dugovanja, uplate i troškove u jednom preglednom toku za majstore, servise i male timove.",
+  path: "/",
+  locale: "sr",
+  alternatePath: "/en",
+});
 
 const homepageCopy = {
   sr: {
@@ -14,7 +26,7 @@ const homepageCopy = {
     heroTitle: "Savršenstvo u svakom zapisu.",
     heroText: "Evidencija klijenata, poslova i dugovanja za moderne majstore. Preuzmite aplikaciju i dovedite svoj posao u red.",
     featuresLabel: "KARAKTERISTIKE",
-    featuresTitle: "Sve što treba da posao ne pobegne.",
+    featuresTitle: "Sve što treba da posao ide glatko.",
     features: [
       {
         eyebrow: "ORGANIZACIJA",
@@ -57,7 +69,6 @@ const homepageCopy = {
         role: "Elektro radovi",
       },
     ],
-    footer: { features: "Karakteristike", privacy: "Privatnost", terms: "Uslovi korišćenja" },
   },
   en: {
     downloadAria: "Get eTefter on Google Play",
@@ -108,7 +119,6 @@ const homepageCopy = {
         role: "Electrical services",
       },
     ],
-    footer: { features: "Features", privacy: "Privacy", terms: "Terms of use" },
   },
 } as const;
 
@@ -119,13 +129,46 @@ const appScreens = {
   jobDetail: "/screens/job-detail.jpg",
 };
 
+function SoftwareApplicationJsonLd({ locale }: { locale: Locale }) {
+  const isEnglish = locale === "en";
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "eTefter",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Android",
+    inLanguage: isEnglish ? "en" : "sr-Latn-RS",
+    description: isEnglish
+      ? "A business app for tradespeople to manage jobs, clients, outstanding payments, expenses and PDF invoices."
+      : "Aplikacija za majstore i servise za vođenje poslova, klijenata, dugovanja, troškova i PDF računa.",
+    url: `${SITE_URL}${isEnglish ? "/en" : "/"}`,
+    downloadUrl:
+      "https://play.google.com/store/apps/details?id=com.denis.tefter",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "EUR",
+      description: isEnglish
+        ? "Free trial with the first 3 jobs and 3 clients."
+        : "Besplatna proba za prva 3 posla i 3 klijenta.",
+    },
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    />
+  );
+}
+
 function AppIcon({ className = "" }: { className?: string }) {
   return (
     <span
       className={`relative block overflow-hidden rounded-[28px] shadow-[0_22px_70px_rgba(0,0,0,0.32)] ${className}`}
     >
       <Image
-        src="/etefter-logo-3d.png"
+        src="/etefter-logo-3d-512.jpg"
         alt=""
         width={164}
         height={164}
@@ -185,6 +228,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
   return (
     <main lang={locale} className="things-refresh min-h-screen bg-[#15161C] font-sans text-[#F5F5F7]">
+      <SoftwareApplicationJsonLd locale={locale} />
       <SiteHeader locale={locale} />
 
       <section className="things-hero relative overflow-hidden px-5 pb-24 pt-32 text-center sm:px-8 sm:pb-28 sm:pt-40">
@@ -347,22 +391,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <footer className="px-5 py-8 text-xs text-[#7E7E86] sm:px-8">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p>eTefter © 2026.</p>
-          <div className="flex gap-6">
-            <a href={isEnglish ? "/en/features" : "/features"} className="transition-colors hover:text-[#F5F5F7]">
-              {copy.footer.features}
-            </a>
-            <a href={isEnglish ? "/en/privacy" : "/privacy"} className="transition-colors hover:text-[#F5F5F7]">
-              {copy.footer.privacy}
-            </a>
-            <a href={isEnglish ? "/en/terms" : "/terms"} className="transition-colors hover:text-[#F5F5F7]">
-              {copy.footer.terms}
-            </a>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter locale={locale} />
     </main>
   );
 }

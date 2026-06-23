@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import { EnglishLegalPage, type LegalSection } from "../legal-page";
+import { createPageMetadata } from "../../seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Terms of Use | eTefter",
   description: "Terms governing the use of eTefter and the basic rights and responsibilities of its users.",
-};
+  path: "/en/terms",
+  locale: "en",
+  alternatePath: "/terms",
+});
 
 const sections: LegalSection[] = [
   {

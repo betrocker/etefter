@@ -28,6 +28,7 @@ export function GooglePlayBadge({
         width={646}
         height={250}
         loading={eager ? "eager" : "lazy"}
+        preload={eager}
         sizes="210px"
         className="h-auto w-[210px] drop-shadow-[0_14px_28px_rgba(0,0,0,0.28)]"
       />
